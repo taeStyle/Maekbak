@@ -50,6 +50,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var settingsWindow: NSWindow?
     private var timer: Timer?
     private var dots: [Level: NSImage] = [:]
+    /// 칸 너비를 마지막으로 맞춘 표시 방식. 바뀔 때만 다시 잰다.
+    private var sizedFor: BarShows?
 
     func applicationDidFinishLaunching(_ n: Notification) {
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -108,7 +110,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         }
         b.image = shows == .icon ? symbol(level) : dot(level)
         b.imagePosition = shows == .icon ? .imageOnly : .imageLeading
+        if sizedFor != shows { fixWidth(for: shows) }
         b.toolTip = "\(T("맥박", "Maekbak")) · \(model.verdict.title)"
+    }
+
+    /// 수치가 바뀔 때마다 칸 너비가 달라지면 메뉴 막대의 다른 아이콘과 열린 창이 옆으로 흔들린다.
+    /// 그래서 그 방식에서 나올 수 있는 가장 긴 글자에 맞춰 너비를 고정하고, 글자는 왼쪽에 붙인다.
+    private func fixWidth(for shows: BarShows) {
+        guard let b = item.button else { return }
+        sizedFor = shows
+        let samples: [String]
+        switch shows {
+        case .net: samples = ["KB/s", "MB/s", "GB/s"].flatMap { [" ↓ 88.8 \($0)", " ↓ 888 \($0)"] }
+        case .mem: samples = [" 888.8 GB", " 8888 MB"]
+        case .cpu: samples = [" CPU 100%"]
+        case .gpu: samples = [" GPU 100%", " GPU —"]
+        case .icon: item.length = NSStatusItem.variableLength; return
+        }
+        let title = b.title
+        var widest: CGFloat = 0
+        for t in samples {
+            b.title = t
+            widest = max(widest, b.intrinsicContentSize.width)
+        }
+        b.title = title
+        b.alignment = .left
+        item.length = ceil(widest) + 2
     }
 
     private func dot(_ l: Level) -> NSImage {
