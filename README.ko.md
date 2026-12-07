@@ -2,6 +2,8 @@
 
 [English](README.md) | **한국어**
 
+**소개 페이지:** [itchworks.net/maekbak](https://itchworks.net/maekbak)
+
 맥이 지금 어떤 상태인지 쉬운 말로 알려 주는 macOS 메뉴 막대 앱입니다. 인터넷 속도, CPU, 메모리, GPU와 각각을 가장 많이 쓰는 앱을 보여 줍니다.
 
 <img src="docs/screen-ko.png" width="360" alt="맥박 창: 상태 한 줄, 인터넷·CPU·메모리·GPU 네 칸, 많이 쓰는 앱, 오늘 쓴 데이터">

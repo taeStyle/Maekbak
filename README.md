@@ -2,6 +2,8 @@
 
 **English** | [한국어](README.ko.md)
 
+**Website:** [itchworks.net/en/maekbak](https://itchworks.net/en/maekbak)
+
 A macOS menu bar app that tells you, in plain words, how your Mac is doing: network speed, CPU, memory and GPU, plus the apps using the most of each. *Maekbak* (맥박) means "pulse" in Korean.
 
 <img src="docs/screen-en.png" width="360" alt="Maekbak window: status line, four tiles for network, CPU, memory and GPU, top apps, and data used today">
