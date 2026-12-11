@@ -54,6 +54,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private var sizedFor: BarShows?
 
     func applicationDidFinishLaunching(_ n: Notification) {
+        Updates.start()
         item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         item.button?.target = self
         item.button?.action = #selector(toggle)
@@ -458,6 +459,9 @@ struct SettingsView: View {
                 }
             Picker(T("언어", "Language"), selection: Binding(get: { Lang(rawValue: language) ?? .auto }, set: { Lang.choice = $0; language = $0.rawValue })) {
                 ForEach(Lang.allCases) { Text($0.name).tag($0) }
+            }
+            LabeledContent(T("업데이트", "Updates")) {
+                Button(T("지금 확인", "Check Now")) { Updates.check() }
             }
         }
         .formStyle(.grouped)

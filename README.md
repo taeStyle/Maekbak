@@ -34,7 +34,7 @@ Maekbak follows your Mac's language: Korean on a Korean Mac, English everywhere 
 
 You need an Apple Silicon Mac with macOS 14 or later. So far it has only been tested on macOS 27.
 
-1. Download the zip file from [Releases](https://github.com/taeStyle/Maekbak/releases/latest), unzip it, and move `Maekbak.app` to your Applications folder.
+1. Download the DMG file from [Releases](https://github.com/taeStyle/Maekbak/releases/latest), open it, and drag `Maekbak.app` to the Applications folder. From then on the app tells you when a new version is out and can update itself.
 2. Open the app. It isn't signed with an Apple certificate, so macOS may block it. If it does, go to **System Settings → Privacy & Security** and click **Open Anyway**.
 3. A dot and a number appear in the menu bar. Click them to open the window.
 4. If you want the low memory notice, click **Allow** when macOS asks about notifications.
