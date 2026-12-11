@@ -58,7 +58,7 @@ While the window is closed, Maekbak only reads the four totals once a second, wh
 
 ## Privacy
 
-Maekbak measures how much your Mac uses the network, but it has no network features of its own and sends nothing anywhere. *Data used today* is stored only on your Mac.
+Maekbak measures how much your Mac uses the network, but sends nothing anywhere itself (it uses the internet only to check for new versions). *Data used today* is stored only on your Mac.
 
 ## Build it yourself
 
